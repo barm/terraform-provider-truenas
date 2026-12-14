@@ -1,0 +1,26 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.ProviderName}}"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{ tffile "examples/resources/group/main.tf" }}
+
+To reference an existing or builtin group without managing it, use the `truenas_group` data source.
+
+## Import
+
+Groups can be imported by numeric ID or by name:
+
+```shell
+terraform import truenas_group.media media
+```
+
+{{ .SchemaMarkdown | trimspace }}

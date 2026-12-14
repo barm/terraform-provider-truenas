@@ -1,0 +1,24 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.ProviderName}}"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{ tffile "examples/resources/periodic_snapshot_task/main.tf" }}
+
+## Import
+
+Periodic snapshot tasks can be imported using the numeric ID:
+
+```shell
+terraform import truenas_periodic_snapshot_task.media 1
+```
+
+{{ .SchemaMarkdown | trimspace }}

@@ -13,12 +13,17 @@ type TrueNASServices struct {
 	// Remove this field once all resources use typed service methods.
 	Client client.Client
 
-	App        truenas.AppServiceAPI
-	CloudSync  truenas.CloudSyncServiceAPI
-	Cron       truenas.CronServiceAPI
-	Dataset    truenas.DatasetServiceAPI
-	Filesystem truenas.FilesystemServiceAPI
-	Snapshot   truenas.SnapshotServiceAPI
-	Virt       truenas.VirtServiceAPI
-	VM         truenas.VMServiceAPI
+	App          truenas.AppServiceAPI
+	CloudSync    truenas.CloudSyncServiceAPI
+	Cron         truenas.CronServiceAPI
+	Dataset      truenas.DatasetServiceAPI
+	Filesystem   truenas.FilesystemServiceAPI
+	Group        truenas.GroupServiceAPI
+	NFS          truenas.NFSServiceAPI
+	Service      truenas.ServiceServiceAPI
+	Snapshot     truenas.SnapshotServiceAPI
+	SnapshotTask truenas.SnapshotTaskServiceAPI
+	User         truenas.UserServiceAPI
+	Virt         truenas.VirtServiceAPI
+	VM           truenas.VMServiceAPI
 }

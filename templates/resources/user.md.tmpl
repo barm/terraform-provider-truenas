@@ -1,0 +1,34 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.ProviderName}}"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{ tffile "examples/resources/user/main.tf" }}
+
+### Primary group
+
+`group_id` takes the group's database `id` (from a `truenas_group` resource or data source), not its GID. With `group_create = true` instead, TrueNAS creates a group named after the user and deletes it when the user is destroyed. A primary group set with `group_id` is never deleted with the user.
+
+### Write-only attributes
+
+TrueNAS never returns `password` or `home_mode`, so they are kept as configured and changes made outside Terraform are not detected. The password is only sent when its configured value changes.
+
+## Import
+
+Users can be imported by numeric ID or by username:
+
+```shell
+terraform import truenas_user.brian brian
+```
+
+Imported users get `group_create = false`, so destroying them keeps their primary group.
+
+{{ .SchemaMarkdown | trimspace }}

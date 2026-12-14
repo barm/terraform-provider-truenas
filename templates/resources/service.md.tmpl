@@ -1,0 +1,26 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.ProviderName}}"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{ tffile "examples/resources/service/main.tf" }}
+
+-> On TrueNAS 25.10 and later the service is started and stopped with the `service.control` job; earlier versions use `service.start` and `service.stop`.
+
+## Import
+
+Services are imported by name:
+
+```shell
+terraform import truenas_service.nfs nfs
+```
+
+{{ .SchemaMarkdown | trimspace }}

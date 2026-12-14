@@ -1,0 +1,24 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.ProviderName}}"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{ tffile "examples/resources/nfs_config/main.tf" }}
+
+## Import
+
+The NFS configuration is a singleton and can be imported using "nfs_config":
+
+```shell
+terraform import truenas_nfs_config.this nfs_config
+```
+
+{{ .SchemaMarkdown | trimspace }}
